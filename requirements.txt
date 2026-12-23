@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+httpx
+edge-tts
+imageio-ffmpeg
