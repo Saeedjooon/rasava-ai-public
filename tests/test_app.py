@@ -44,7 +44,7 @@ class RasavaSmokeTests(unittest.TestCase):
             output = str(Path(tmp) / "still.mp4")
 
             def fake_run(command, **kwargs):
-                Path(command[-1]).write_bytes(b"fake-mp4-content")
+                Path(command[-1]).write_bytes(b"x" * 1501)
                 return subprocess.CompletedProcess(command, 0, b"", b"")
 
             with patch("imageio_ffmpeg.get_ffmpeg_exe", return_value="/fake/ffmpeg"), \
@@ -65,7 +65,7 @@ class RasavaSmokeTests(unittest.TestCase):
                 calls.append(command)
                 if len(calls) == 1:
                     return subprocess.CompletedProcess(command, 1, b"", b"motion failed")
-                Path(command[-1]).write_bytes(b"fake-mp4-content")
+                Path(command[-1]).write_bytes(b"x" * 1501)
                 return subprocess.CompletedProcess(command, 0, b"", b"")
 
             with patch("imageio_ffmpeg.get_ffmpeg_exe", return_value="/fake/ffmpeg"), \
