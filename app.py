@@ -599,8 +599,14 @@ header{height:82px;display:flex;align-items:center;justify-content:space-between
 @media(max-width:820px){.wrap{width:calc(100% - 36px)}.hero{grid-template-columns:1fr;padding-top:35px}.stage{height:420px}.cards{grid-template-columns:repeat(2,1fr)}.sales{grid-template-columns:1fr}.lab{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){header{height:70px}.nav{display:none;position:absolute;top:70px;right:18px;left:18px;background:var(--paper);padding:20px;border:1px solid var(--line);border-radius:18px;z-index:8}.nav.open{display:flex;flex-direction:column}.menu{display:block}.cta{font-size:11px;padding:9px 12px}.hero{padding:35px 0}.hero h1{font-size:58px}.hero p{font-size:14px}.stage{height:350px}.character{width:78%}.custom{bottom:1%;gap:5px;padding:8px}.custom button{font-size:10px;padding:6px 8px}.custom button.swatch{width:23px;height:23px}.section{padding:72px 0}.section-head{display:block}.section-head p{margin-top:16px}.cards{grid-template-columns:1fr}.card{min-height:220px}.sales{padding:25px 20px;border-radius:24px}.steps{grid-template-columns:1fr 1fr}.step{padding:15px 9px}.step h3{font-size:16px}.lab{padding:22px 15px;border-radius:22px}.foot-top{display:block}.foot-top .primary{margin-top:15px}.foot-bottom{gap:10px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.login-link{display:inline-flex;align-items:center;justify-content:center;margin-right:8px;padding:11px 17px;border-radius:99px;background:var(--lime);border:1px solid #b8d64f;font-size:12px;font-weight:800;transition:transform .2s,box-shadow .2s}.login-link:hover{transform:translateY(-3px);box-shadow:0 9px 22px #20221e18}
+@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero>div:first-child{animation:riseIn .8s both}.stage{animation:riseIn .9s .12s both}.brand,.mark{transition:transform .3s}.brand:hover .mark{transform:rotate(-12deg) scale(1.08)}
+.card,.step,.sales,.lab,.footer{animation:riseIn .7s both}
+@media(max-width:560px){.login-link{padding:9px 11px;font-size:10px;margin-right:4px}.cta{display:none}}
+@media(prefers-reduced-motion:reduce){.hero>div:first-child,.stage,.card,.step,.sales,.lab,.footer{animation:none}}
 </style></head><body>
-<header class="wrap"><a class="brand" href="#"><span class="mark">ر</span> رساوا</a><nav class="nav" id="nav"><a href="#services">خدمات</a><a href="#sales">شبکه فروش</a><a href="#process">روش همکاری</a><a href="#lab">آزمایشگاه هوش مصنوعی</a></nav><div><a class="cta" href="#contact">شروع همکاری ↗</a> <button class="menu" id="menu">☰</button></div></header>
+<header class="wrap"><a class="brand" href="#"><span class="mark">ر</span> رساوا</a><nav class="nav" id="nav"><a href="#services">خدمات</a><a href="#sales">شبکه فروش</a><a href="#process">روش همکاری</a><a href="#lab">آزمایشگاه هوش مصنوعی</a></nav><div><a class="cta" href="#contact">شروع همکاری ↗</a> <a class="login-link" href="/login">ورود / عضویت</a> <button class="menu" id="menu">☰</button></div></header>
 <main><section class="wrap hero"><div><div class="eyebrow">استودیوی رشد و خلاقیت رساوا</div><h1>ایده‌ها را<br>به <em>حرکت</em><br>دربیاور.</h1><p>ما خلاقیت، هوش مصنوعی و نیروی فروش را کنار هم می‌گذاریم تا کسب‌وکارت فقط دیده نشود؛ رشد کند.</p><div class="actions"><a class="primary" href="#sales">شبکه فروش رساوا را ببین ↙</a><a class="subtle" href="#services">کشف خدمات ما</a></div></div>
 <div class="stage" id="stage"><div class="blob" id="blob"></div><div class="label">شخصیت تعاملی رساوا</div><div class="character" id="character" tabindex="0" role="button" aria-label="شخصیت رساوا"><div class="head"><div class="hair"></div><div class="brow l"></div><div class="brow r"></div><div class="eyes"><i class="eye"><i class="pupil"></i></i><i class="eye"><i class="pupil"></i></i></div><div class="cheek l"></div><div class="cheek r"></div><div class="nose"></div><div class="mouth" id="mouth"></div><div class="glasses" id="glasses"><i></i><i></i></div><div class="hat" id="hat"></div></div></div><div class="custom"><button class="swatch" data-skin="#f5d9bd" style="background:#f5d9bd" aria-label="رنگ یک"></button><button class="swatch" data-skin="#d99b78" style="background:#d99b78" aria-label="رنگ دو"></button><button class="swatch" data-skin="#bd8067" style="background:#bd8067" aria-label="رنگ سه"></button><button id="glassesBtn">عینک</button><button id="hatBtn">کلاه</button><button id="moodBtn">حالت چهره ✦</button><label class="size-control">اندازه <input id="sizeSlider" type="range" min="80" max="120" value="100" aria-label="اندازه شخصیت"></label></div><div class="speech" id="speech">سلام! من همراه هوشمند رساوا هستم.</div><div class="caption" id="caption">روی صورتم بزن یا مردمک‌ها را حرکت بده!</div></div></section>
 <div class="marquee"><span>خلاقیت برای رشد</span><b>✳</b><span>هوش مصنوعی در عمل</span><b>✳</b><span>فروش بدون دردسر</span><b>✳</b><span>خلاقیت برای رشد</span></div>
@@ -633,6 +639,48 @@ $('imgBtn').onclick=()=>{const p=$('imgIn').value.trim();if(!p)return;$('imgBox'
 @app.get("/", response_class=HTMLResponse)
 async def index():
     return NEW_PAGE
+
+
+
+LOGIN_PAGE = r"""<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#20221e"><title>ورود به رساوا</title>
+<style>
+@font-face{font-family:Yekan;src:url('https://cdn.jsdelivr.net/gh/DediData/Yekan-Font@master/Yekan.woff2') format('woff2');font-display:swap}
+:root{--ink:#20221e;--paper:#f4f1e9;--lime:#d4f36a;--pink:#f3b5a8;--line:#dedbd1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--ink);font-family:Yekan,Tahoma,sans-serif;color:var(--ink);display:grid;place-items:center;padding:24px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(1040px,100%);min-height:650px;display:grid;grid-template-columns:1fr 1fr;border-radius:30px;overflow:hidden;background:var(--paper);box-shadow:0 30px 100px #0005}
+.visual{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#4b6044,#222b24 68%);color:white;padding:42px;display:flex;flex-direction:column;justify-content:space-between}
+.visual:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d4f36a55 1px,transparent 1px);background-size:27px 27px;opacity:.3}
+.logo{position:relative;z-index:1;font-size:25px;font-weight:900;display:flex;align-items:center;gap:10px}.mark{width:42px;height:42px;display:grid;place-items:center;background:var(--lime);color:var(--ink);border-radius:15px}
+.visual-copy{position:relative;z-index:1}.visual-copy small{color:var(--lime)}.visual-copy h1{font-size:clamp(38px,5vw,62px);line-height:1.35;margin:14px 0}.visual-copy p{color:#d1d9cd;line-height:2;font-size:14px;max-width:380px}
+.orbit{position:absolute;width:330px;height:330px;border:1px solid #ffffff38;border-radius:50%;left:-90px;bottom:-80px}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;inset:25px}.orbit:after{inset:65px;background:var(--lime);opacity:.12}
+.panel{padding:54px clamp(25px,5vw,64px);display:flex;flex-direction:column;justify-content:center}.back{font-size:12px;color:#777;margin-bottom:42px}.back:hover{color:var(--ink)}.panel h2{font-size:34px;margin:0 0 8px}.sub{color:#777;font-size:13px;line-height:1.9;margin:0 0 28px}.tabs{display:grid;grid-template-columns:1fr 1fr;background:#e8e6dc;padding:5px;border-radius:14px;margin-bottom:22px}.tabs button{border:0;border-radius:10px;padding:11px;background:transparent;color:#777;cursor:pointer}.tabs button.active{background:white;color:var(--ink);box-shadow:0 2px 8px #0000000c}
+label{display:block;font-size:12px;font-weight:700;margin:14px 0 7px}.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;font-size:14px;outline:none;transition:border .2s,box-shadow .2s}.field:focus{border-color:#9bb64b;box-shadow:0 0 0 3px #d4f36a55}.password-wrap{position:relative}.password-wrap input{padding-left:70px}.show-pass{position:absolute;left:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:#777;font-size:11px;cursor:pointer}
+.submit{width:100%;border:0;border-radius:13px;padding:15px;background:var(--ink);color:white;font-weight:800;margin-top:22px;cursor:pointer;transition:.2s}.submit:hover{background:#40533b;transform:translateY(-2px)}.notice{margin-top:16px;padding:12px;border-radius:12px;background:#e9eddf;color:#65734d;font-size:11px;line-height:1.9}.legal{font-size:10px;color:#999;line-height:1.9;margin-top:18px}
+@media(max-width:760px){body{padding:12px}.shell{grid-template-columns:1fr;min-height:0;border-radius:22px}.visual{min-height:220px;padding:24px}.visual-copy h1{font-size:32px;margin:8px 0}.visual-copy p{font-size:12px;margin:0}.logo{font-size:20px}.mark{width:35px;height:35px}.orbit{width:220px;height:220px}.panel{padding:28px 23px}.back{margin-bottom:25px}.panel h2{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body>
+<div class="shell">
+<aside class="visual"><a class="logo" href="/"><span class="mark">ر</span> رساوا</a><div class="visual-copy"><small>✳ فضای اختصاصی رساوا</small><h1>رشد، با یک<br>شروع هوشمند.</h1><p>به جمع کسب‌وکارهایی بپیوند که ایده‌هایشان را به حرکت درمی‌آورند.</p></div><div class="orbit"></div></aside>
+<main class="panel"><a class="back" href="/">← بازگشت به صفحه اصلی</a><h2 id="formTitle">خوش برگشتی!</h2><p class="sub" id="formSub">برای ورود به فضای رساوا اطلاعاتت را وارد کن.</p>
+<div class="tabs"><button class="active" id="loginTab" type="button">ورود</button><button id="registerTab" type="button">ساخت حساب</button></div>
+<form id="authForm"><div id="nameField" hidden><label for="fullName">نام و نام خانوادگی</label><input class="field" id="fullName" autocomplete="name" placeholder="نام شما"></div>
+<label for="email">رایانامه</label><input class="field" id="email" type="email" autocomplete="email" required placeholder="name@example.com">
+<label for="password">گذرواژه</label><div class="password-wrap"><input class="field" id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="حداقل ۸ نویسه"><button class="show-pass" type="button" id="showPass">نمایش</button></div>
+<button class="submit" id="submitBtn" type="submit">ورود به رساوا ↗</button></form>
+<div class="notice" id="notice">این صفحه، طراحی واکنش‌گرای ورود و عضویت است. اتصال امن حساب کاربری و ذخیره‌سازی اطلاعات هنوز فعال نشده و پیش از دریافت اطلاعات واقعی باید تکمیل شود.</div>
+<p class="legal">با ادامه، شرایط استفاده و سیاست حفظ حریم خصوصی رساوا را می‌پذیرید.</p></main></div>
+<script>
+let mode='login';const $=id=>document.getElementById(id);
+function setMode(next){mode=next;const login=mode==='login';$('loginTab').classList.toggle('active',login);$('registerTab').classList.toggle('active',!login);$('nameField').hidden=login;$('fullName').required=!login;$('formTitle').textContent=login?'خوش برگشتی!':'به رساوا بپیوند';$('formSub').textContent=login?'برای ورود به فضای رساوا اطلاعاتت را وارد کن.':'برای ساخت حساب، اطلاعات زیر را وارد کن.';$('submitBtn').textContent=login?'ورود به رساوا ↗':'ساخت حساب کاربری ↗';$('password').autocomplete=login?'current-password':'new-password'}
+$('loginTab').onclick=()=>setMode('login');$('registerTab').onclick=()=>setMode('register');$('showPass').onclick=()=>{const p=$('password');p.type=p.type==='password'?'text':'password';$('showPass').textContent=p.type==='password'?'نمایش':'پنهان'};
+$('authForm').onsubmit=e=>{e.preventDefault();$('notice').textContent='فرم از نظر ظاهری و اعتبارسنجی مرورگر آماده است؛ تا زمان راه‌اندازی پایگاه داده و سرویس احراز هویت، هیچ اطلاعاتی ارسال یا ذخیره نمی‌شود.'};
+</script></body></html>"""
+
+
+@app.get("/login", response_class=HTMLResponse)
+async def login_page():
+    return LOGIN_PAGE
 
 
 # ---------------- SIMPLE REFERENCE SAMPLE ----------------
