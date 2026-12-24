@@ -219,11 +219,81 @@ async def fetch_image(prompt: str, width: int, height: int, pollinations_key: st
                 url2 = f"https://gen.pollinations.ai/image/{quote(prompt)}"
                 headers = {"Authorization": f"Bearer {pollinations_key}"}
                 r2 = await client.get(url2, params={"width": width, "height": height, "seed": seed}, headers=headers)
-                if r2.status_code == 200 and len(r2.content) > 1000:
+                if r2.status_code == 200 and "image" in r2.headers.get("content-type", "") and len(r2.content) > 1000:
                     return r2.content
                 last_err = f"gen fallback HTTP {r2.status_code}"
             except Exception as e:
                 last_err = str(e)
+
+        # Free community fallback: AI Horde accepts anonymous requests. Queue time
+        # depends on volunteer worker availability, so keep the wait bounded.
+        try:
+            horde_headers = {
+                "apikey": "0000000000",
+                "Client-Agent": "RasavaAI:1.0:public-web-app",
+            }
+            scale = min(768 / max(width, 1), 1024 / max(height, 1), 1.0)
+            horde_width = max(256, round((width * scale) / 64) * 64)
+            horde_height = max(256, round((height * scale) / 64) * 64)
+            submitted = await client.post(
+                "https://aihorde.net/api/v2/generate/async",
+                headers=horde_headers,
+                json={
+                    "prompt": prompt,
+                    "params": {
+                        "width": horde_width,
+                        "height": horde_height,
+                        "steps": 20,
+                        "cfg_scale": 7,
+                        "n": 1,
+                    },
+                    "nsfw": False,
+                    "censor_nsfw": True,
+                    "r2": True,
+                    "shared": True,
+                    "slow_workers": True,
+                },
+            )
+            submitted.raise_for_status()
+            request_id = submitted.json().get("id")
+            if not request_id:
+                raise RuntimeError("AI Horde did not return a request id")
+
+            completed = False
+            for _ in range(30):
+                await asyncio.sleep(3)
+                check = await client.get(
+                    f"https://aihorde.net/api/v2/generate/check/{request_id}",
+                    headers=horde_headers,
+                )
+                check.raise_for_status()
+                state = check.json()
+                if state.get("faulted"):
+                    raise RuntimeError("AI Horde generation was rejected by workers")
+                if state.get("done") or state.get("finished", 0) >= 1:
+                    completed = True
+                    break
+            if not completed:
+                raise RuntimeError("AI Horde queue timed out")
+
+            result = await client.get(
+                f"https://aihorde.net/api/v2/generate/status/{request_id}",
+                headers=horde_headers,
+            )
+            result.raise_for_status()
+            generations = result.json().get("generations") or []
+            image_url = generations[0].get("img") if generations else None
+            if not image_url:
+                raise RuntimeError("AI Horde completed without an image URL")
+            image_response = await client.get(image_url)
+            image_response.raise_for_status()
+            image_type = image_response.headers.get("content-type", "")
+            if "image" in image_type and len(image_response.content) > 1000:
+                logger.info("Image generated through AI Horde anonymous fallback")
+                return image_response.content
+            raise RuntimeError("AI Horde returned an invalid image")
+        except Exception as e:
+            last_err = f"AI Horde fallback: {e}"
 
     logger.error("Image generation failed: %s", last_err)
     raise HTTPException(status_code=502, detail="ساخت تصویر فعلاً ممکن نشد. لطفاً دوباره تلاش کنید.")
