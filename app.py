@@ -182,9 +182,10 @@ async def smart_chat(messages: List[dict], keys: Dict[str, str], model: str = DE
     except Exception as e:
         errors.append(str(e))
 
+    logger.error("All text providers failed: %s", " | ".join(errors)[:800])
     raise HTTPException(
         status_code=503,
-        detail="همه سرویس‌های متنی در دسترس نیستند. " + " | ".join(errors)[:400]
+        detail="سرویس‌های متنی فعلاً در دسترس نیستند. لطفاً کمی بعد دوباره تلاش کنید."
     )
 
 
@@ -224,7 +225,8 @@ async def fetch_image(prompt: str, width: int, height: int, pollinations_key: st
             except Exception as e:
                 last_err = str(e)
 
-    raise HTTPException(status_code=502, detail=f"خطا در ساخت تصویر: {last_err}")
+    logger.error("Image generation failed: %s", last_err)
+    raise HTTPException(status_code=502, detail="ساخت تصویر فعلاً ممکن نشد. لطفاً دوباره تلاش کنید.")
 
 
 # ---------------- TTS ----------------
@@ -253,7 +255,8 @@ async def make_tts(text: str, voice: str = "fa-IR-FaridNeural", rate: str = "+0%
             last_err = str(e)
         await asyncio.sleep(1)
 
-    raise HTTPException(status_code=502, detail=f"خطا در ساخت صدا: {last_err}")
+    logger.error("TTS generation failed: %s", last_err)
+    raise HTTPException(status_code=502, detail="ساخت صدا فعلاً ممکن نشد. لطفاً دوباره تلاش کنید.")
 
 
 # ---------------- VIDEO (Local FFmpeg) ----------------
