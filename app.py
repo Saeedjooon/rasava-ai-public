@@ -230,9 +230,11 @@ async def fetch_image(prompt: str, width: int, height: int, pollinations_key: st
         try:
             horde_headers = {
                 "apikey": "0000000000",
-                "Client-Agent": "RasavaAI:1.0:public-web-app",
+                "Client-Agent": "RasavaAI:1.0:https://rasava-ai-public.onrender.com",
+                "User-Agent": "RasavaAI/1.0 (+https://rasava-ai-public.onrender.com)",
             }
-            scale = min(768 / max(width, 1), 1024 / max(height, 1), 1.0)
+            # Anonymous Horde workers are commonly limited to 512px edges.
+            scale = min(512 / max(width, 1), 512 / max(height, 1), 1.0)
             horde_width = max(256, round((width * scale) / 64) * 64)
             horde_height = max(256, round((height * scale) / 64) * 64)
             submitted = await client.post(
@@ -254,7 +256,12 @@ async def fetch_image(prompt: str, width: int, height: int, pollinations_key: st
                     "slow_workers": True,
                 },
             )
-            submitted.raise_for_status()
+            if submitted.status_code >= 400:
+                try:
+                    error_detail = submitted.json()
+                except Exception:
+                    error_detail = submitted.text[:300]
+                raise RuntimeError(f"AI Horde submit HTTP {submitted.status_code}: {error_detail}")
             request_id = submitted.json().get("id")
             if not request_id:
                 raise RuntimeError("AI Horde did not return a request id")
