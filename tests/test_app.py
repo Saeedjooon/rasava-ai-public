@@ -249,5 +249,48 @@ class RasavaSmokeTests(unittest.TestCase):
         self.assertNotIn("localStorage.setItem('groq_key'", html)
         self.assertIn("API keys remain in this tab only", html)
 
+    def test_image_falls_back_to_free_ai_horde_after_pollinations_limit(self):
+        import asyncio
+        from unittest.mock import AsyncMock
+
+        class FakeResponse:
+            def __init__(self, status=200, payload=None, content=b"", content_type="application/json"):
+                self.status_code = status
+                self._payload = payload or {}
+                self.content = content
+                self.headers = {"content-type": content_type}
+            def json(self):
+                return self._payload
+            def raise_for_status(self):
+                if self.status_code >= 400:
+                    raise RuntimeError(f"HTTP {self.status_code}")
+
+        class FakeClient:
+            def __init__(self, *args, **kwargs):
+                self.image_attempts = 0
+            async def __aenter__(self):
+                return self
+            async def __aexit__(self, *args):
+                return False
+            async def get(self, url, **kwargs):
+                if "image.pollinations.ai" in url:
+                    self.image_attempts += 1
+                    return FakeResponse(status=402)
+                if "/generate/check/" in url:
+                    return FakeResponse(payload={"done": True, "finished": 1})
+                if "/generate/status/" in url:
+                    return FakeResponse(payload={"generations": [{"img": "https://worker.example/image.jpg"}]})
+                if "worker.example" in url:
+                    return FakeResponse(content=b"i" * 1500, content_type="image/jpeg")
+                raise AssertionError(f"Unexpected GET {url}")
+            async def post(self, url, **kwargs):
+                self.asserted_horde_url = url
+                return FakeResponse(status=202, payload={"id": "test-request"})
+
+        with patch("app.httpx.AsyncClient", FakeClient), \\
+             patch("app.asyncio.sleep", new_callable=AsyncMock):
+            result = asyncio.run(rasava_app.fetch_image("test prompt", 512, 512))
+        self.assertEqual(result, b"i" * 1500)
+
 if __name__ == "__main__":
     unittest.main()
