@@ -290,7 +290,6 @@ class RasavaSmokeTests(unittest.TestCase):
         with patch("app.httpx.AsyncClient", FakeClient):
             with patch("app.asyncio.sleep", new_callable=AsyncMock):
                 result = asyncio.run(rasava_app.fetch_image("test prompt", 512, 512))
-            result = asyncio.run(rasava_app.fetch_image("test prompt", 512, 512))
         self.assertEqual(result, b"i" * 1500)
 
 if __name__ == "__main__":
