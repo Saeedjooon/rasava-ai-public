@@ -214,5 +214,40 @@ class RasavaSmokeTests(unittest.TestCase):
                 response = self.client.get("/api/media/not-found.mp4")
         self.assertEqual(response.status_code, 404)
 
+
+    def test_tts_stream_returns_audio_and_uses_safe_voice(self):
+        import asyncio
+        calls = []
+        class FakeCommunicate:
+            def __init__(self, text, voice, rate):
+                calls.append((text, voice, rate))
+            async def stream(self):
+                yield {"type": "audio", "data": b"a" * 700}
+        with patch("app.edge_tts.Communicate", FakeCommunicate):
+            from app import make_tts
+            result = asyncio.run(make_tts("**سلام**", voice="invalid-voice", rate="+20%"))
+        self.assertEqual(result, b"a" * 700)
+        self.assertEqual(calls, [("سلام", "fa-IR-FaridNeural", "+20%")])
+
+    def test_tts_rejects_empty_cleaned_text(self):
+        import asyncio
+        from app import make_tts
+        with self.assertRaises(HTTPException) as caught:
+            asyncio.run(make_tts("****"))
+        self.assertEqual(caught.exception.status_code, 400)
+
+    def test_media_endpoint_blocks_path_traversal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch("app.MEDIA_DIR", Path(tmp)):
+                response = self.client.get("/api/media/../../etc/passwd")
+        self.assertEqual(response.status_code, 404)
+
+    def test_frontend_does_not_persist_api_key(self):
+        import asyncio
+        html = asyncio.run(index())
+        self.assertIn("localStorage.setItem('groq_model'", html)
+        self.assertNotIn("localStorage.setItem('groq_key'", html)
+        self.assertIn("API keys remain in this tab only", html)
+
 if __name__ == "__main__":
     unittest.main()
