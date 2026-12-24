@@ -6,6 +6,9 @@ from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 from fastapi import HTTPException
+from fastapi.testclient import TestClient
+
+import app as rasava_app
 
 from app import (
     TeaserReq,
@@ -18,6 +21,61 @@ from app import (
 
 
 class RasavaSmokeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.client = TestClient(rasava_app.app)
+
+    def test_chat_endpoint_returns_answer(self):
+        with patch("app.smart_chat", new_callable=AsyncMock, return_value="پاسخ آزمایشی"):
+            response = self.client.post("/api/chat", json={"message": "سلام"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["answer"], "پاسخ آزمایشی")
+
+    def test_image_endpoint_returns_image_bytes(self):
+        payload = b"image-test-payload" * 100
+        with patch("app.fetch_image", new_callable=AsyncMock, return_value=payload):
+            response = self.client.get("/api/image", params={"prompt": "test"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["content-type"], "image/jpeg")
+        self.assertEqual(response.content, payload)
+
+    def test_tts_endpoint_returns_audio_bytes(self):
+        payload = b"audio-test-payload" * 100
+        with patch("app.make_tts", new_callable=AsyncMock, return_value=payload):
+            response = self.client.post("/api/tts", json={"text": "سلام"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["content-type"], "audio/mpeg")
+        self.assertEqual(response.content, payload)
+
+    def test_teaser_endpoint_builds_and_serves_media(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            def fake_video(image_bytes, audio_bytes, out_path, use_motion=True):
+                Path(out_path).write_bytes(b"video-test-payload" * 100)
+                return True
+
+            with patch("app.MEDIA_DIR", Path(tmp)), \
+                 patch("app.smart_chat", new_callable=AsyncMock, return_value='{"script":"متن تیزر آزمایشی","image_prompt":"test image"}'), \
+                 patch("app.make_tts", new_callable=AsyncMock, return_value=b"a" * 600), \
+                 patch("app.fetch_image", new_callable=AsyncMock, return_value=b"i" * 1200), \
+                 patch("app.build_video_sync", side_effect=fake_video):
+                response = self.client.post("/api/teaser", json={"idea": "آزمایش", "use_motion": False})
+
+                self.assertEqual(response.status_code, 200)
+                data = response.json()
+                self.assertTrue(data["video_url"])
+                self.assertIsNone(data["warning"])
+                for key, media_type in (("image_url", "image/jpeg"), ("audio_url", "audio/mpeg"), ("video_url", "video/mp4")):
+                    media = self.client.get(data[key])
+                    self.assertEqual(media.status_code, 200)
+                    self.assertEqual(media.headers["content-type"], media_type)
+
+    def test_teaser_rejects_blank_idea(self):
+        with patch("app.smart_chat", new_callable=AsyncMock) as chat:
+            response = self.client.post("/api/teaser", json={"idea": "   "})
+        self.assertEqual(response.status_code, 400)
+        chat.assert_not_awaited()
+
     def test_tts_cleanup_removes_markdown_and_urls(self):
         result = clean_text_for_tts("سلام **دنیا** https://example.com `کد`")
         self.assertIn("سلام", result)
