@@ -24,6 +24,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   live-checks:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     needs: python-checks
     timeout-minutes: 12
