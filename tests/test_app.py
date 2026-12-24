@@ -108,8 +108,9 @@ class RasavaSmokeTests(unittest.TestCase):
                 Path(command[-1]).write_bytes(b"x" * 1501)
                 return subprocess.CompletedProcess(command, 0, b"", b"")
 
-            with patch("imageio_ffmpeg.get_ffmpeg_exe", return_value="/fake/ffmpeg"), \
-                 patch("subprocess.run", side_effect=fake_run) as run:
+            with patch("imageio_ffmpeg.get_ffmpeg_exe", return_value="/fake/ffmpeg"):
+                with patch("subprocess.run", side_effect=fake_run):
+                    ok = build_video_sync(b"image", b"audio", output, use_motion=True)
                 ok = build_video_sync(b"image", b"audio", output, use_motion=False)
 
             self.assertTrue(ok)
