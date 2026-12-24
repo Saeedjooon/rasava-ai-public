@@ -584,3 +584,62 @@ document.querySelectorAll('[data-bot]').forEach(b=>b.addEventListener('click',()
 @app.get("/", response_class=HTMLResponse)
 async def index():
     return HTML
+
+
+# ---------------- SIMPLE REFERENCE SAMPLE ----------------
+@app.get("/sample", response_class=HTMLResponse)
+async def rasava_simple_sample():
+    return r"""<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نمونه تعاملی رساوا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap');
+:root{--ink:#20231f;--paper:#f4f3ed;--lime:#c8f169;--muted:#77796f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Vazirmatn,sans-serif}
+main{max-width:1050px;margin:auto;padding:25px 24px 70px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9d9d0;padding:8px 0 20px}
+.logo{font-weight:900;font-size:23px}.logo i{display:inline-grid;place-items:center;background:var(--lime);width:34px;height:34px;border-radius:50%;font-style:normal;margin-left:8px}
+.tag{font-size:12px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:65px 0 40px}
+h1{font-size:clamp(36px,6vw,66px);line-height:1.25;margin:12px 0 18px;letter-spacing:-2px}
+h1 span{background:var(--lime);padding:0 9px;border-radius:12px}
+p{line-height:2;color:#666b61}.eyebrow{font-size:13px;font-weight:700}
+.stage{min-height:360px;background:#e7e8dc;border-radius:28px;display:grid;place-items:center;position:relative;overflow:hidden}
+.stage:before,.stage:after{content:"";position:absolute;border:1px solid #c7cbb9;border-radius:50%;width:280px;height:280px}
+.stage:after{width:350px;height:350px}
+.bot{width:165px;height:190px;position:relative;z-index:1;transition:transform .35s;cursor:pointer;filter:drop-shadow(0 16px 10px #92998555)}
+.bot:hover{transform:translateY(-9px) rotate(-4deg)}
+.antenna{position:absolute;width:7px;height:34px;background:#41473b;top:-23px;left:79px;border-radius:9px}
+.antenna:after{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:var(--lime);top:-9px;left:-5px}
+.head{position:absolute;top:12px;left:10px;width:145px;height:112px;border-radius:42px;background:var(--bot,#9ebd70);border:5px solid #41473b;display:flex;justify-content:center;align-items:center;gap:28px;transition:background .3s}
+.eye{width:17px;height:22px;border-radius:50%;background:#263027;position:relative}
+.eye:after{content:"";position:absolute;width:5px;height:5px;background:white;border-radius:50%;top:4px;left:3px}
+.mouth{position:absolute;bottom:22px;width:26px;height:10px;border-bottom:4px solid #41473b;border-radius:50%}
+.body{position:absolute;top:132px;left:34px;width:98px;height:62px;border:5px solid #41473b;border-radius:22px 22px 30px 30px;background:#f6f5ed}
+.body:after{content:"";position:absolute;top:17px;left:37px;width:16px;height:16px;background:var(--lime);border:3px solid #41473b;border-radius:50%}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}
+button{font:inherit;border:1px solid #c9cbbf;background:#fff;border-radius:999px;padding:10px 17px;cursor:pointer;transition:.2s}
+button:hover,button.active{background:var(--lime);border-color:#9cb94f;transform:translateY(-2px)}
+.caption{position:absolute;bottom:20px;right:22px;font-size:12px;color:#6d7266}
+.note{margin-top:30px;padding:16px 18px;border-right:4px solid var(--lime);background:#fff;border-radius:10px;font-size:13px;color:#666}
+@media(max-width:700px){main{padding:18px 16px 45px}.hero{grid-template-columns:1fr;gap:25px;padding-top:38px}.stage{min-height:310px}h1{font-size:43px}}
+</style></head>
+<body><main>
+<header><div class="logo"><i>ر</i>رساوا</div><div class="tag">یک نمونه کوچک تعاملی</div></header>
+<section class="hero"><div><div class="eyebrow">✳ سلام، من همراه رساوا هستم</div><h1>کمی بازی،<br><span>کمی خلاقیت.</span></h1><p>روی ربات بزن یا رنگش را عوض کن. این فقط یک نمونه ساده از حال‌وهوای تعاملی موردنظر است.</p>
+<div class="controls"><button class="active" data-color="#9ebd70">سبز</button><button data-color="#8eb5d4">آبی</button><button data-color="#e5a17d">نارنجی</button><button data-color="#b39bd3">بنفش</button></div>
+<div class="controls"><button id="mood">حالت چهره را عوض کن ✦</button><button id="hello">سلام کن!</button></div>
+</div>
+<div class="stage"><div class="bot" id="bot" role="button" tabindex="0" aria-label="ربات رساوا"><div class="antenna"></div><div class="head"><i class="eye"></i><i class="eye"></i><i class="mouth" id="mouth"></i></div><div class="body"></div></div><div class="caption" id="caption">روی من کلیک کن!</div></div></section>
+<div class="note">نمونه اولیه: یک صفحه، یک شخصیت و چند تعامل کوچک؛ بدون ثبت‌نام، فروشگاه یا امکانات اضافی.</div>
+</main>
+<script>
+const bot=document.getElementById('bot'),caption=document.getElementById('caption'),mouth=document.getElementById('mouth');
+document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-color]').forEach(x=>x.classList.remove('active'));b.classList.add('active');bot.style.setProperty('--bot',b.dataset.color);caption.textContent='رنگ تازه انتخاب شد!'}));
+document.getElementById('mood').addEventListener('click',()=>{const happy=mouth.dataset.happy!=='1';mouth.dataset.happy=happy?'1':'0';mouth.style.height=happy?'18px':'10px';mouth.style.borderBottomWidth=happy?'5px':'4px';caption.textContent=happy?'چه لبخند قشنگی!':'حالت عادی برگشت.'});
+function greet(){bot.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(-22px) rotate(8deg)'},{transform:'translateY(0) rotate(-5deg)'},{transform:'translateY(0) rotate(0)'}],{duration:650});caption.textContent='سلام! خوش اومدی به رساوا.'}
+bot.addEventListener('click',greet);bot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();greet()}});
+document.getElementById('hello').addEventListener('click',greet);
+</script></body></html>"""
