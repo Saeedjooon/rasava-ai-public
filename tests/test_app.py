@@ -160,5 +160,59 @@ class RasavaSmokeTests(unittest.TestCase):
         self.assertNotIn("provider-secret-detail", caught.exception.detail)
 
 
+
+    def test_real_ffmpeg_renders_still_and_motion_mp4(self):
+        import imageio_ffmpeg
+
+        ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+        with tempfile.TemporaryDirectory() as tmp:
+            cover = Path(tmp) / "cover.jpg"
+            narration = Path(tmp) / "narration.mp3"
+            subprocess.run(
+                [ffmpeg, "-y", "-f", "lavfi", "-i", "color=c=blue:s=320x480:d=1",
+                 "-frames:v", "1", str(cover)],
+                check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30,
+            )
+            subprocess.run(
+                [ffmpeg, "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1",
+                 "-q:a", "9", "-acodec", "libmp3lame", str(narration)],
+                check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30,
+            )
+            image_bytes, audio_bytes = cover.read_bytes(), narration.read_bytes()
+            for mode in (False, True):
+                output = Path(tmp) / ("motion.mp4" if mode else "still.mp4")
+                self.assertTrue(build_video_sync(image_bytes, audio_bytes, str(output), use_motion=mode))
+                self.assertGreater(output.stat().st_size, 1000)
+                decoded = subprocess.run(
+                    [ffmpeg, "-v", "error", "-i", str(output), "-f", "null", "-"],
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30,
+                )
+                self.assertEqual(decoded.returncode, 0, decoded.stderr.decode("utf-8", "replace"))
+
+    def test_chat_falls_back_to_next_provider(self):
+        import asyncio
+        with patch("app.call_groq", new_callable=AsyncMock, side_effect=RuntimeError("temporary")), \
+             patch("app.call_gemini", new_callable=AsyncMock, return_value="پاسخ از جمینای") as gemini:
+            answer = asyncio.run(smart_chat(
+                [{"role": "user", "content": "سلام"}],
+                {"groq": "g", "gemini": "m", "hf": "", "pollinations": ""},
+            ))
+        self.assertEqual(answer, "پاسخ از جمینای")
+        gemini.assert_awaited_once()
+
+    def test_image_endpoint_rejects_invalid_dimensions(self):
+        response = self.client.get("/api/image", params={"prompt": "test", "width": 10})
+        self.assertEqual(response.status_code, 422)
+
+    def test_image_endpoint_rejects_empty_prompt(self):
+        response = self.client.get("/api/image", params={"prompt": ""})
+        self.assertEqual(response.status_code, 422)
+
+    def test_media_endpoint_returns_404_for_missing_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch("app.MEDIA_DIR", Path(tmp)):
+                response = self.client.get("/api/media/not-found.mp4")
+        self.assertEqual(response.status_code, 404)
+
 if __name__ == "__main__":
     unittest.main()
