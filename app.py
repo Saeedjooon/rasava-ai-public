@@ -7,7 +7,7 @@ import random
 import asyncio
 import subprocess
 import tempfile
-import traceback
+import logging
 from pathlib import Path
 from typing import Optional, Dict, List
 from urllib.parse import quote
@@ -19,12 +19,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, StreamingResponse, JSONResponse, FileResponse
 from pydantic import BaseModel
 
+logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
+logger = logging.getLogger("rasava")
+
 app = FastAPI(title="Rasava Free AI v3")
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -37,12 +40,10 @@ DEFAULT_MODEL = "llama-3.3-70b-versatile"
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
+    logger.exception("Unhandled server error on %s", request.url.path)
     return JSONResponse(
         status_code=500,
-        content={
-            "detail": f"خطای داخلی سرور: {str(exc)}",
-            "trace": traceback.format_exc()[-500:]
-        }
+        content={"detail": "خطای داخلی سرور رخ داد. لطفاً بعداً دوباره تلاش کنید."}
     )
 
 
@@ -181,9 +182,10 @@ async def smart_chat(messages: List[dict], keys: Dict[str, str], model: str = DE
     except Exception as e:
         errors.append(str(e))
 
+    logger.error("All text providers failed: %s", " | ".join(errors)[:800])
     raise HTTPException(
         status_code=503,
-        detail="همه سرویس‌های متنی در دسترس نیستند. " + " | ".join(errors)[:400]
+        detail="سرویس‌های متنی فعلاً در دسترس نیستند. لطفاً کمی بعد دوباره تلاش کنید."
     )
 
 
@@ -223,7 +225,8 @@ async def fetch_image(prompt: str, width: int, height: int, pollinations_key: st
             except Exception as e:
                 last_err = str(e)
 
-    raise HTTPException(status_code=502, detail=f"خطا در ساخت تصویر: {last_err}")
+    logger.error("Image generation failed: %s", last_err)
+    raise HTTPException(status_code=502, detail="ساخت تصویر فعلاً ممکن نشد. لطفاً دوباره تلاش کنید.")
 
 
 # ---------------- TTS ----------------
@@ -252,12 +255,14 @@ async def make_tts(text: str, voice: str = "fa-IR-FaridNeural", rate: str = "+0%
             last_err = str(e)
         await asyncio.sleep(1)
 
-    raise HTTPException(status_code=502, detail=f"خطا در ساخت صدا: {last_err}")
+    logger.error("TTS generation failed: %s", last_err)
+    raise HTTPException(status_code=502, detail="ساخت صدا فعلاً ممکن نشد. لطفاً دوباره تلاش کنید.")
 
 
 # ---------------- VIDEO (Local FFmpeg) ----------------
 
-def build_video_sync(image_bytes: bytes, audio_bytes: bytes, out_path: str) -> bool:
+def build_video_sync(image_bytes: bytes, audio_bytes: bytes, out_path: str, use_motion: bool = True) -> bool:
+    """Create a vertical MP4. When motion is disabled, render a still cover with narration."""
     try:
         import imageio_ffmpeg
         ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
@@ -270,45 +275,41 @@ def build_video_sync(image_bytes: bytes, audio_bytes: bytes, out_path: str) -> b
             with open(aud_p, "wb") as f:
                 f.write(audio_bytes)
 
-            # تلاش اول: ویدئوی متحرک با زوم نرم
-            cmd_motion = [
-                ffmpeg, "-y",
-                "-loop", "1", "-i", img_p,
-                "-i", aud_p,
-                "-filter_complex",
-                "[0:v]scale=1280:2276:force_original_aspect_ratio=increase,"
-                "crop=1280:2276,"
-                "zoompan=z='min(zoom+0.0006,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=720x1280:fps=25,"
-                "format=yuv420p[v]",
-                "-map", "[v]", "-map", "1:a",
+            common = [
+                ffmpeg, "-y", "-loop", "1", "-i", img_p, "-i", aud_p,
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
-                "-c:a", "aac", "-b:a", "96k",
-                "-t", "60", "-shortest",
-                "-movflags", "+faststart",
-                out_path
+                "-c:a", "aac", "-b:a", "96k", "-pix_fmt", "yuv420p",
+                "-t", "60", "-shortest", "-movflags", "+faststart", out_path
             ]
-            res = subprocess.run(cmd_motion, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
-            if res.returncode == 0 and os.path.exists(out_path) and os.path.getsize(out_path) > 1000:
-                return True
 
-            # تلاش دوم: ویدئوی ثابت (در صورت خطای zoompan)
-            cmd_static = [
-                ffmpeg, "-y",
-                "-loop", "1", "-i", img_p,
-                "-i", aud_p,
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-tune", "stillimage",
-                "-c:a", "aac", "-b:a", "96k",
-                "-pix_fmt", "yuv420p",
-                "-vf", "scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2:color=black",
-                "-t", "60", "-shortest",
-                "-movflags", "+faststart",
+            if use_motion:
+                motion = [
+                    ffmpeg, "-y", "-loop", "1", "-i", img_p, "-i", aud_p,
+                    "-filter_complex",
+                    "[0:v]scale=1280:2276:force_original_aspect_ratio=increase,"
+                    "crop=1280:2276,"
+                    "zoompan=z='min(zoom+0.0006,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=720x1280:fps=25,"
+                    "format=yuv420p[v]",
+                    "-map", "[v]", "-map", "1:a",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
+                    "-c:a", "aac", "-b:a", "96k", "-t", "60", "-shortest",
+                    "-movflags", "+faststart", out_path
+                ]
+                result = subprocess.run(motion, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
+                if result.returncode == 0 and os.path.exists(out_path) and os.path.getsize(out_path) > 1000:
+                    return True
+
+            still = common[:-1] + [
+                "-vf",
+                "scale=720:1280:force_original_aspect_ratio=decrease,"
+                "pad=720:1280:(ow-iw)/2:(oh-ih)/2:color=black",
                 out_path
             ]
-            res2 = subprocess.run(cmd_static, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
-            return res2.returncode == 0 and os.path.exists(out_path) and os.path.getsize(out_path) > 1000
+            result = subprocess.run(still, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
+            return result.returncode == 0 and os.path.exists(out_path) and os.path.getsize(out_path) > 1000
     except Exception:
+        logger.exception("Video rendering failed")
         return False
-
 
 # ---------------- REQUEST MODELS ----------------
 
@@ -405,14 +406,11 @@ async def api_teaser(req: TeaserReq):
     video_ok = False
     warning = None
 
-    if req.use_motion:
-        video_ok = await asyncio.to_thread(build_video_sync, image_bytes, audio_bytes, str(vid_path))
-        if not video_ok:
-            warning = "ساخت ویدئو با ffmpeg ممکن نشد؛ تصویر و صدا به صورت جداگانه آماده است."
-    else:
-        video_ok = await asyncio.to_thread(build_video_sync, image_bytes, audio_bytes, str(vid_path))
-        if not video_ok:
-            warning = "ویدئو ساخته نشد؛ فقط تصویر و صدا آماده است."
+    video_ok = await asyncio.to_thread(
+        build_video_sync, image_bytes, audio_bytes, str(vid_path), req.use_motion
+    )
+    if not video_ok:
+        warning = "ساخت ویدئو با FFmpeg ممکن نشد؛ تصویر و صدا به صورت جداگانه آماده است."
 
     return {
         "script": script,
@@ -480,7 +478,7 @@ HTML = """
     <option value="llama-3.1-8b-instant">llama-3.1-8b-instant (Groq سریع)</option>
     <option value="openai/gpt-oss-120b">openai/gpt-oss-120b (Groq)</option>
   </select>
-  <button onclick="saveKey()">ذخیره کلید</button>
+  <button onclick="saveKey()">ذخیره مدل انتخابی</button>
   <div class="muted">پشتیبان خودکار: Gemini ← HuggingFace ← Pollinations</div>
 </div>
 
@@ -526,13 +524,12 @@ HTML = """
 
 <script>
 const $ = id => document.getElementById(id);
-if(localStorage.getItem('groq_key')) $('key').value = localStorage.getItem('groq_key');
 if(localStorage.getItem('groq_model')) $('model').value = localStorage.getItem('groq_model');
 
 function saveKey(){
-  localStorage.setItem('groq_key', $('key').value);
+  // API keys remain in this tab only; never persist secrets in localStorage.
   localStorage.setItem('groq_model', $('model').value);
-  alert('ذخیره شد');
+  alert('مدل انتخابی ذخیره شد. کلید فقط تا زمان باز بودن این صفحه در حافظه می‌ماند.');
 }
 
 async function safeFetch(url, options){
