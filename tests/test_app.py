@@ -1,8 +1,17 @@
 import os
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-from app import TeaserReq, clean_text_for_tts, get_keys
+from app import (
+    TeaserReq,
+    build_video_sync,
+    clean_text_for_tts,
+    get_keys,
+    index,
+)
 
 
 class RasavaSmokeTests(unittest.TestCase):
@@ -29,6 +38,50 @@ class RasavaSmokeTests(unittest.TestCase):
         self.assertEqual(keys["gemini"], "test-gemini")
         self.assertEqual(keys["hf"], "test-hf")
         self.assertEqual(keys["pollinations"], "test-pollinations")
+
+    def test_video_without_motion_uses_still_filter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = str(Path(tmp) / "still.mp4")
+
+            def fake_run(command, **kwargs):
+                Path(command[-1]).write_bytes(b"fake-mp4-content")
+                return subprocess.CompletedProcess(command, 0, b"", b"")
+
+            with patch("imageio_ffmpeg.get_ffmpeg_exe", return_value="/fake/ffmpeg"), \
+                 patch("subprocess.run", side_effect=fake_run) as run:
+                ok = build_video_sync(b"image", b"audio", output, use_motion=False)
+
+            self.assertTrue(ok)
+            self.assertEqual(run.call_count, 1)
+            self.assertIn("-vf", run.call_args.args[0])
+            self.assertNotIn("-filter_complex", run.call_args.args[0])
+
+    def test_motion_failure_falls_back_to_still_video(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = str(Path(tmp) / "fallback.mp4")
+            calls = []
+
+            def fake_run(command, **kwargs):
+                calls.append(command)
+                if len(calls) == 1:
+                    return subprocess.CompletedProcess(command, 1, b"", b"motion failed")
+                Path(command[-1]).write_bytes(b"fake-mp4-content")
+                return subprocess.CompletedProcess(command, 0, b"", b"")
+
+            with patch("imageio_ffmpeg.get_ffmpeg_exe", return_value="/fake/ffmpeg"), \
+                 patch("subprocess.run", side_effect=fake_run):
+                ok = build_video_sync(b"image", b"audio", output, use_motion=True)
+
+            self.assertTrue(ok)
+            self.assertEqual(len(calls), 2)
+            self.assertIn("-filter_complex", calls[0])
+            self.assertIn("-vf", calls[1])
+
+    def test_homepage_returns_persian_html(self):
+        import asyncio
+        html = asyncio.run(index())
+        self.assertIn('<html lang="fa" dir="rtl">', html)
+        self.assertIn("/api/teaser", html)
 
 
 if __name__ == "__main__":
