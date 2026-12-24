@@ -287,8 +287,9 @@ class RasavaSmokeTests(unittest.TestCase):
                 self.asserted_horde_url = url
                 return FakeResponse(status=202, payload={"id": "test-request"})
 
-        with patch("app.httpx.AsyncClient", FakeClient), \\
-             patch("app.asyncio.sleep", new_callable=AsyncMock):
+        with patch("app.httpx.AsyncClient", FakeClient):
+            with patch("app.asyncio.sleep", new_callable=AsyncMock):
+                result = asyncio.run(rasava_app.fetch_image("test prompt", 512, 512))
             result = asyncio.run(rasava_app.fetch_image("test prompt", 512, 512))
         self.assertEqual(result, b"i" * 1500)
 
