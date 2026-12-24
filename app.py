@@ -210,9 +210,19 @@ async def fetch_image(prompt: str, width: int, height: int, pollinations_key: st
                 if r.status_code == 200 and ("image" in ct) and len(r.content) > 1000:
                     return r.content
                 last_err = f"HTTP {r.status_code} ct={ct}"
+                # Pollinations' anonymous endpoint may return 402 while its
+                # per-IP free-generation cooldown is active. Respect Retry-After.
+                if r.status_code == 402 and attempt == 0:
+                    try:
+                        wait_seconds = float(r.headers.get("Retry-After", "45"))
+                    except (TypeError, ValueError):
+                        wait_seconds = 45
+                    await asyncio.sleep(min(max(wait_seconds, 5), 60))
+                    continue
             except Exception as e:
                 last_err = str(e)
-            await asyncio.sleep(2)
+            if attempt == 0:
+                await asyncio.sleep(2)
 
         if pollinations_key:
             try:
@@ -267,7 +277,7 @@ async def fetch_image(prompt: str, width: int, height: int, pollinations_key: st
                 raise RuntimeError("AI Horde did not return a request id")
 
             completed = False
-            for _ in range(30):
+            for _ in range(10):
                 await asyncio.sleep(3)
                 check = await client.get(
                     f"https://aihorde.net/api/v2/generate/check/{request_id}",
@@ -354,7 +364,8 @@ def build_video_sync(image_bytes: bytes, audio_bytes: bytes, out_path: str, use_
 
             common = [
                 ffmpeg, "-y", "-loop", "1", "-i", img_p, "-i", aud_p,
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
+                "-threads", "1", "-filter_threads", "1",
+                "-c:v", "libx264", "-preset", "ultrafast", "-crf", "28",
                 "-c:a", "aac", "-b:a", "96k", "-pix_fmt", "yuv420p",
                 "-t", "60", "-shortest", "-movflags", "+faststart", out_path
             ]
@@ -363,12 +374,13 @@ def build_video_sync(image_bytes: bytes, audio_bytes: bytes, out_path: str, use_
                 motion = [
                     ffmpeg, "-y", "-loop", "1", "-i", img_p, "-i", aud_p,
                     "-filter_complex",
-                    "[0:v]scale=1280:2276:force_original_aspect_ratio=increase,"
-                    "crop=1280:2276,"
-                    "zoompan=z='min(zoom+0.0006,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=720x1280:fps=25,"
+                    "[0:v]scale=720:1280:force_original_aspect_ratio=increase,"
+                    "crop=720:1280,"
+                    "zoompan=z='min(zoom+0.0006,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=720x1280:fps=15,"
                     "format=yuv420p[v]",
                     "-map", "[v]", "-map", "1:a",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
+                    "-threads", "1", "-filter_threads", "1", "-filter_complex_threads", "1",
+                    "-c:v", "libx264", "-preset", "ultrafast", "-crf", "28",
                     "-c:a", "aac", "-b:a", "96k", "-t", "60", "-shortest",
                     "-movflags", "+faststart", out_path
                 ]
