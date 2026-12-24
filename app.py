@@ -639,6 +639,11 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 $('ask').onclick=async()=>{const p=$('prompt').value.trim();if(!p){$('result').textContent='اول ایده یا درخواستت را بنویس.';return}$('result').textContent='در حال آماده‌سازی...';try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:p})});const j=await r.json();$('result').textContent=j.response||j.reply||j.error||JSON.stringify(j)}catch(e){$('result').textContent='ارتباط برقرار نشد؛ کمی بعد دوباره امتحان کن.'}};
 </script></body></html>"""
 
+@app.get("/", response_class=HTMLResponse)
+async def homepage():
+    return NEW_PAGE
+
+
 LOGIN_PAGE = r"""<!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#20221e"><title>ورود به رساوا</title>
 <style>
