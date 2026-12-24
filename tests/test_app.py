@@ -292,5 +292,28 @@ class RasavaSmokeTests(unittest.TestCase):
                 result = asyncio.run(rasava_app.fetch_image("test prompt", 512, 512))
         self.assertEqual(result, b"i" * 1500)
 
+    def test_motion_video_uses_bounded_resolution_and_single_thread(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = str(Path(tmp) / "motion.mp4")
+            captured = []
+
+            def fake_run(command, **kwargs):
+                captured.append(command)
+                Path(command[-1]).write_bytes(b"x" * 1501)
+                return subprocess.CompletedProcess(command, 0, b"", b"")
+
+            with patch("imageio_ffmpeg.get_ffmpeg_exe", return_value="/fake/ffmpeg"), \\
+                 patch("subprocess.run", side_effect=fake_run):
+                ok = build_video_sync(b"image", b"audio", output, use_motion=True)
+
+            self.assertTrue(ok)
+            command = captured[0]
+            filter_graph = command[command.index("-filter_complex") + 1]
+            self.assertIn("scale=720:1280", filter_graph)
+            self.assertIn("fps=15", filter_graph)
+            self.assertNotIn("1280:2276", filter_graph)
+            self.assertIn("-threads", command)
+            self.assertEqual(command[command.index("-threads") + 1], "1")
+
 if __name__ == "__main__":
     unittest.main()
