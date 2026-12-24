@@ -109,9 +109,8 @@ class RasavaSmokeTests(unittest.TestCase):
                 return subprocess.CompletedProcess(command, 0, b"", b"")
 
             with patch("imageio_ffmpeg.get_ffmpeg_exe", return_value="/fake/ffmpeg"):
-                with patch("subprocess.run", side_effect=fake_run):
-                    ok = build_video_sync(b"image", b"audio", output, use_motion=True)
-                ok = build_video_sync(b"image", b"audio", output, use_motion=False)
+                with patch("subprocess.run", side_effect=fake_run) as run:
+                    ok = build_video_sync(b"image", b"audio", output, use_motion=False)
 
             self.assertTrue(ok)
             self.assertEqual(run.call_count, 1)
@@ -306,7 +305,6 @@ class RasavaSmokeTests(unittest.TestCase):
             with patch("imageio_ffmpeg.get_ffmpeg_exe", return_value="/fake/ffmpeg"):
                 with patch("subprocess.run", side_effect=fake_run):
                     ok = build_video_sync(b"image", b"audio", output, use_motion=True)
-                ok = build_video_sync(b"image", b"audio", output, use_motion=True)
 
             self.assertTrue(ok)
             command = captured[0]
