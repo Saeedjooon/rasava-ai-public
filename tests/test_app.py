@@ -3,7 +3,9 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
+
+from fastapi import HTTPException
 
 from app import (
     TeaserReq,
@@ -11,6 +13,7 @@ from app import (
     clean_text_for_tts,
     get_keys,
     index,
+    smart_chat,
 )
 
 
@@ -82,6 +85,21 @@ class RasavaSmokeTests(unittest.TestCase):
         html = asyncio.run(index())
         self.assertIn('<html lang="fa" dir="rtl">', html)
         self.assertIn("/api/teaser", html)
+
+    def test_chat_hides_provider_error_details(self):
+        import asyncio
+        with patch(
+            "app.call_pollinations_text",
+            new_callable=AsyncMock,
+            side_effect=RuntimeError("provider-secret-detail"),
+        ):
+            with self.assertRaises(HTTPException) as caught:
+                asyncio.run(smart_chat(
+                    [{"role": "user", "content": "test"}],
+                    {"groq": "", "gemini": "", "hf": "", "pollinations": ""},
+                ))
+        self.assertEqual(caught.exception.status_code, 503)
+        self.assertNotIn("provider-secret-detail", caught.exception.detail)
 
 
 if __name__ == "__main__":
