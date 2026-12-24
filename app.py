@@ -202,8 +202,9 @@ async def fetch_image(prompt: str, width: int, height: int, pollinations_key: st
         "model": "flux",
     }
     last_err = None
+    cooldown_waited = False
     async with httpx.AsyncClient(timeout=70, follow_redirects=True) as client:
-        for attempt in range(2):
+        for attempt in range(3):
             try:
                 r = await client.get(url, params=params)
                 ct = r.headers.get("content-type", "")
@@ -212,16 +213,17 @@ async def fetch_image(prompt: str, width: int, height: int, pollinations_key: st
                 last_err = f"HTTP {r.status_code} ct={ct}"
                 # Pollinations' anonymous endpoint may return 402 while its
                 # per-IP free-generation cooldown is active. Respect Retry-After.
-                if r.status_code == 402 and attempt == 0:
+                if r.status_code == 402 and not cooldown_waited:
                     try:
                         wait_seconds = float(r.headers.get("Retry-After", "45"))
                     except (TypeError, ValueError):
                         wait_seconds = 45
+                    cooldown_waited = True
                     await asyncio.sleep(min(max(wait_seconds, 5), 60))
                     continue
             except Exception as e:
                 last_err = str(e)
-            if attempt == 0:
+            if attempt < 2:
                 await asyncio.sleep(2)
 
         if pollinations_key:
