@@ -64,6 +64,51 @@ nav{color:#43536c}
 @media(max-width:850px){header{height:74px}.hero{width:calc(100% - 24px);margin-top:12px;padding:42px 24px;grid-template-columns:1fr;gap:18px}.stage{height:330px;order:2}.hero-copy{text-align:center}.hero-copy .tag,.actions{justify-content:center}.hero p{margin-inline:auto}.intro-strip{margin:12px}}
 @media(max-width:520px){.hero{padding:34px 17px;border-radius:20px}.hero h1{font-size:43px}.stage{height:285px;transform:none;margin:0}.stage:before{height:205px;font-size:55px}.stage:after{font-size:9px;padding:11px 14px}.intro-strip{padding:14px}}
 
+
+:root{--bg:#f4f7fc;--ink:#142b52;--muted:#dce7fb;--line:#e1e9f7;--acid:#8fdcff;--pink:#c6a3ff;--card:#fff;--shadow:0 18px 45px #102a5018}
+body{background:#f4f7fc;color:#142b52}
+header{height:82px;background:#fff;border-bottom:1px solid #e7edf6;box-shadow:0 5px 24px #172b4d08}
+.logo{color:#142b52}.logo-mark{background:linear-gradient(135deg,#9827ec,#087fe8);color:#fff;box-shadow:none;transform:none;border-radius:13px}
+nav{color:#43536c}.nav-cta{background:#315be8;color:white;border-color:#315be8;border-radius:12px;box-shadow:0 8px 20px #315be82a}
+.hero{width:min(1180px,calc(100% - 36px));min-height:570px;margin:20px auto 22px;padding:58px 6%;grid-template-columns:1.05fr .95fr;gap:34px;border-radius:28px;overflow:hidden;background:linear-gradient(115deg,#142b52 0%,#1e4380 58%,#315be8 100%);box-shadow:0 25px 70px #17396c26;color:white}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,#fff2,transparent 35%),linear-gradient(130deg,#a52be555,transparent 45%);pointer-events:none}
+.hero-copy{position:relative;z-index:2}.tag{color:#d3e4ff}.tag i{color:#69eaff}
+.hero h1{color:white;font-size:clamp(48px,6vw,78px);line-height:1.25}.marker:after{background:#64d9ff;opacity:.7}
+.hero p{color:#e1eaff;max-width:530px}.tiny{color:#c8d9f6}
+.btn.dark{background:linear-gradient(110deg,#a22bf0,#087ff0);border-color:transparent;color:white;border-radius:12px}.btn:not(.dark){border-color:#ffffff77;color:white;border-radius:12px}
+.stage{height:430px;border:1px solid #ffffff35;border-radius:28px;background:linear-gradient(145deg,#ffffff1c,#ffffff08);backdrop-filter:blur(7px);overflow:hidden;box-shadow:inset 0 1px #ffffff2a,0 22px 60px #10274d33}
+.stage>*{display:none!important}
+.stage:before{content:"رساوا";position:absolute;left:50%;top:43%;width:min(300px,70%);height:290px;display:grid;place-items:center;transform:translate(-50%,-50%) rotate(-6deg);border:1px solid #ffffff66;border-radius:34px;background:linear-gradient(145deg,#fff,#dce8ff);color:#1c3767;font-size:clamp(58px,8vw,82px);font-weight:900;letter-spacing:-5px;box-shadow:18px 20px 0 #91b7ff55,0 28px 55px #081a382f}
+.stage:after{content:"محتوا  ·  بازاریابی  ·  فناوری";position:absolute;bottom:28px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#1d3c70;padding:13px 22px;border-radius:10px;font-size:11px;font-weight:900;box-shadow:0 10px 25px #081a3825}
+.section{padding:72px 0;border:0}.section-head{margin-bottom:28px}.kicker{color:#315be8}.section h2{color:#142b52}
+.interactions{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tile{min-height:215px;border:0;border-radius:18px;box-shadow:0 8px 22px #172b6818;padding:20px;background:linear-gradient(145deg,#f0c9ff,#d9b6ff)}
+.tile:nth-child(2){background:linear-gradient(145deg,#b7f7a6,#83e777)}.tile:nth-child(3){background:linear-gradient(145deg,#ffdb85,#ffb638)}.tile:nth-child(4){background:linear-gradient(145deg,#b9dcff,#62b8ff)}.tile:nth-child(5){background:linear-gradient(145deg,#a5f5ed,#55dfd7)}.tile:nth-child(6){background:linear-gradient(145deg,#dce5ff,#b9c8ff)}
+.tile .ico{background:#ffffffaa;color:#164fc5;border-radius:16px}.tile:nth-child(2) .ico,.tile:nth-child(3) .ico,.tile:nth-child(4) .ico{background:#ffffffaa}
+.tile h3{color:#142b52;font-size:15px}.tile p{color:#30416c;font-size:10px}
+.trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:10px auto 28px;padding:17px 10px;background:#fff;border:1px solid #e3e9fb;border-radius:18px;box-shadow:0 7px 20px #10245b12}
+.trust-strip>div{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;border-left:1px solid #dce4f8}.trust-strip>div:last-child{border:0}.trust-strip b{font-size:27px;color:#1763e7}.trust-strip strong{font-size:12px}.trust-strip small{font-size:10px;color:#7180a5}
+.projects{grid-template-columns:1.15fr .85fr;gap:15px}.project-feature{background:linear-gradient(120deg,#142b52,#315be8);border-radius:22px}.project-feature .kicker{color:#7fe9ff}.project-item{border:1px solid #e1e9f7;border-radius:18px;background:#fff}
+.steps{gap:12px}.step{border-top:3px solid #315be8;background:#eef2ff;border-radius:14px;padding:18px}.step b{color:#315be8}
+.crank-area{background:linear-gradient(120deg,#162d5a,#315be8);color:white;border-radius:24px}.crank-area p{color:#dce7fb}.crank-turn{background:#fff;color:#173b7b;border:0}
+.contact-box{background:linear-gradient(110deg,#142b52,#315be8);color:white;border-radius:24px}.contact-box p{color:#dce7fb}.contact-box .kicker{color:#70eaff}.contact-box .btn{background:#fff;color:#173b7b;border:0}
+footer{color:#dce7fb;border-top:1px solid #344b76}footer .logo{color:white}
+.mobile-dock{display:none}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:38px 25px;gap:18px}.stage{height:330px;order:2}.hero-copy{text-align:center}.hero-copy .tag,.actions{justify-content:center}.hero p{margin-inline:auto}.interactions{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}.trust-strip{margin-left:auto;margin-right:auto}}
+@media(max-width:520px){
+.wrap{width:calc(100% - 28px)}header{height:66px}.hero{width:calc(100% - 18px);margin:9px auto 16px;padding:25px 17px 18px;border-radius:20px;min-height:0;display:flex;flex-direction:column;gap:12px}
+.hero h1{font-size:43px;letter-spacing:-1px}.hero p{font-size:11px;line-height:2.05}.actions{gap:9px}.btn{font-size:10px;padding:11px 14px}.tiny{font-size:9px}
+.stage{height:240px;width:100%;transform:none;margin:0}.stage:before{height:165px;width:68%;font-size:48px}.stage:after{font-size:9px;padding:10px 14px;bottom:17px}
+.section{padding:42px 0}.section-head{display:block;margin-bottom:18px}.section h2{font-size:26px}.section-head p{font-size:10px}
+.interactions{display:flex;overflow-x:auto;gap:11px;padding:2px 1px 14px;scroll-snap-type:x mandatory}.tile{flex:0 0 68%;min-height:195px;scroll-snap-align:start;padding:17px}.tile h3{font-size:13px}
+.trust-strip{grid-template-columns:repeat(2,1fr);gap:10px;padding:12px 4px;margin-bottom:18px}.trust-strip>div{border:0;min-height:68px}.trust-strip>div:nth-child(odd){border-left:1px solid #dce4f8}.trust-strip b{font-size:23px}.trust-strip strong{font-size:10px}.trust-strip small{font-size:9px}
+.projects{display:flex;flex-direction:column}.project-feature{min-height:260px;padding:23px}.project-feature h3{font-size:27px}.project-list{display:flex;overflow-x:auto;gap:10px}.project-item{flex:0 0 82%;min-height:130px;padding:15px}.steps{display:flex;overflow-x:auto;gap:10px}.step{flex:0 0 68%;padding:14px}.step h3{font-size:14px}
+.crank-area{padding:24px}.crank-area h2{font-size:32px}.contact-box{padding:24px;gap:15px}.contact-box h2{font-size:32px}
+footer{padding:24px 0 90px;justify-content:center;text-align:center;flex-wrap:wrap}
+.mobile-dock{display:flex;position:fixed;z-index:80;bottom:0;left:0;right:0;justify-content:space-around;align-items:center;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid #dfe6fb;box-shadow:0 -6px 22px #0c205018}
+.mobile-dock a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#142c69;font-size:20px;font-weight:900;min-width:52px}.mobile-dock small{font-size:9px}
+}
+
 </style>
 </head>
 <body>
@@ -81,11 +126,13 @@ nav{color:#43536c}
 <article class="tile" data-service="consulting"><span class="num">۰۵</span><div class="ico">◉</div><h3>مشاوره و آموزش</h3><p>بررسی مسئله، تدوین راهکار و آموزش کاربردی تیم‌ها.</p><button aria-label="جزئیات مشاوره"></button></article>
 <article class="tile" data-service="ideas"><span class="num">۰۶</span><div class="ico">✧</div><h3>فرصت‌های تازه</h3><p>کشف ایده‌های درآمدزا و طراحی آزمایش‌های کوچک و قابل سنجش.</p><button aria-label="جزئیات فرصت‌ها"></button></article>
 </div><div class="demo-panel" id="servicePanel"><h3 id="serviceTitle">عنوان خدمت</h3><p id="serviceDesc"></p><button class="btn dark" id="requestService">شروع درخواست ↗</button></div></section>
+<section class="wrap trust-strip" aria-label="مزیت‌های رساوا"><div><b>♧</b><strong>پشتیبانی حرفه‌ای</strong><small>همیشه در کنار شما</small></div><div><b>✓</b><strong>امنیت و اعتماد</strong><small>اطلاعات شما محفوظ است</small></div><div><b>ϟ</b><strong>تحویل سریع</strong><small>در کوتاه‌ترین زمان</small></div><div><b>✦</b><strong>کیفیت تضمینی</strong><small>با بهترین استانداردها</small></div></section>
 <section class="wrap section reveal" id="portfolio"><div class="section-head"><div><div class="kicker">نمونه‌کارها و تجربه‌ها</div><h2>از نزدیک ببین<br>چه می‌سازیم.</h2></div><p>هر کارت یک مسیر قابل بررسی است. انتخابش کن تا توضیح، هدف و قدم بعدی را ببینی.</p></div><div class="projects"><article class="project-feature"><div class="kicker">کارگاه تجربه‌های رساوا</div><h3>راهکارهایی که فقط دیده نمی‌شوند؛ کار می‌کنند.</h3><p>از طراحی تجربه دیجیتال تا ساخت ابزار و مسیر فروش، هر پروژه با یک مسئله واقعی شروع می‌شود.</p><button class="btn" id="openPortfolio">دیدن مسیر پروژه‌ها ↗</button><div class="rings"></div></article><div class="project-list"><article class="project-item" data-project="qr"><div class="ico">▦</div><div><h3>تجربه معرفی محصول با QR</h3><p>صفحه محصول تعاملی، دسته‌بندی و مسیر سفارش.</p></div></article><article class="project-item" data-project="ai"><div class="ico">✳</div><div><h3>ابزارهای محتوای هوشمند</h3><p>تولید محتوا و ابزارهای چندرسانه‌ای.</p></div></article></div></div><div class="demo-panel" id="projectPanel"><h3 id="projectTitle">جزئیات پروژه</h3><p id="projectDesc"></p><button class="btn" id="projectAction">درخواست پروژه مشابه ↗</button></div></section>
 <section class="wrap section reveal" id="process"><div class="section-head"><div><div class="kicker">روش همکاری</div><h2>چهار قدم روشن<br>تا اجرا.</h2></div></div><div class="steps"><article class="step"><b>۰۱</b><h3>انتخاب مسیر</h3><p>خدمت یا مسئله‌ای را که می‌خواهی حل شود انتخاب کن.</p></article><article class="step"><b>۰۲</b><h3>تکمیل درخواست</h3><p>نیاز، هدف و اطلاعات اولیه را ثبت کن.</p></article><article class="step"><b>۰۳</b><h3>طراحی و اجرا</h3><p>راهکار متناسب با درخواست آماده و اجرا می‌شود.</p></article><article class="step"><b>۰۴</b><h3>تحویل و بهبود</h3><p>نتیجه بررسی می‌شود و قدم بعدی مشخص می‌شود.</p></article></div></section>
 <section class="wrap section reveal" id="play"><div class="crank-area"><div><div class="kicker">یک تعامل کوچک، یک شروع تازه</div><h2>اهرم رساوا را<br>بچرخان!</h2><p>در نمونه مرجع، چرخاندن اهرم یک پایان‌بندی تعاملی است. اینجا هم با چرخاندن آن، یک پیشنهاد تصادفی برای شروع مسیرت می‌گیری.</p></div><div class="crank-box"><div class="crank" id="crank"></div><button class="crank-turn" id="turnCrank">اهرم را بچرخان ↻</button><div class="crank-message" id="crankMessage">آماده‌ای؟</div></div></div></section>
 <section class="wrap section contact reveal" id="contact"><div class="contact-box"><div><div class="kicker">قدم بعدی را بردار</div><h2>ایده‌ات را<br>شروع کنیم.</h2><p>درخواستت را ثبت کن تا مسیر مناسب مشخص شود.</p></div><button class="btn dark" id="contactBtn">ثبت درخواست همکاری ↗</button></div><footer><a class="logo" href="#"><span class="logo-mark">ر</span>رساوا</a><span>خلاقیت، فناوری و رشد در حرکت.</span><span>© رساوا</span></footer></section>
 </main>
+<nav class="mobile-dock" aria-label="دسترسی سریع"><a href="#">⌂<small>خانه</small></a><a href="#services">▦<small>خدمات</small></a><a href="#portfolio">▤<small>پروژه‌ها</small></a><a href="#contact">☎<small>تماس</small></a><a href="/login">♙<small>حساب کاربری</small></a></nav>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close" id="closeModal" aria-label="بستن">×</button><h3 id="modalTitle">ثبت درخواست</h3><p id="modalIntro">چند مورد را تکمیل کن تا درخواستت آماده شود.</p><form id="leadForm"><label for="leadName">نام</label><input id="leadName" name="name" required placeholder="نام شما"><label for="leadService">موضوع درخواست</label><select id="leadService" name="service"><option>محتوا و خلاقیت</option><option>بازاریابی و فروش</option><option>خدمات دیجیتال</option><option>خودکارسازی هوشمند</option><option>مشاوره و آموزش</option><option>فرصت‌های تازه</option></select><label for="leadDetail">توضیحات</label><textarea id="leadDetail" name="detail" required placeholder="چه کاری می‌خواهی انجام شود؟"></textarea><button class="btn" type="submit">آماده‌سازی درخواست ↗</button><div class="success" id="formResult" aria-live="polite"></div></form></div></div>
 <script>
 const $=id=>document.getElementById(id),bubble=$('bubble'),bot=$('bot');let bubbleTimer,turns=0,currentService='content';
