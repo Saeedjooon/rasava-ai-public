@@ -26,6 +26,16 @@ header{height:82px;display:flex;align-items:center;justify-content:space-between
 @media(max-width:850px){.wrap{width:min(100% - 34px,650px)}header{height:72px}.menu{display:block}nav{display:none;position:absolute;top:64px;right:0;left:0;background:var(--bg);border:1px solid var(--line);border-radius:17px;padding:18px;flex-direction:column;align-items:stretch;gap:18px;box-shadow:var(--shadow)}nav.open{display:flex}.nav-cta{display:none}.hero{grid-template-columns:1fr;padding:45px 0 65px;gap:5px}.hero-copy{text-align:center}.hero-copy .tag,.actions{justify-content:center}.hero p{margin-inline:auto}.stage{height:450px}.section{padding:75px 0}.section-head{align-items:start;flex-direction:column}.interactions{grid-template-columns:1fr 1fr}.projects{grid-template-columns:1fr}.project-feature{min-height:300px}.steps{grid-template-columns:1fr 1fr}.crank-area{grid-template-columns:1fr}.contact-box{align-items:start;flex-direction:column}}
 @media(max-width:520px){.wrap{width:calc(100% - 28px)}.hero h1{font-size:49px;letter-spacing:-2px}.hero p{font-size:13px}.stage{height:400px;transform:scale(.92);margin:-10px -12px}.stage:before{width:310px;height:310px}.stage:after{width:370px;height:370px}.device{transform:scale(.9)}.device:hover{transform:scale(.9) translateY(-7px)}.face-tools{gap:4px;padding:7px}.dot{width:19px;height:19px}.tool{font-size:9px;padding:4px}.interactions{grid-template-columns:1fr}.tile{min-height:205px}.steps{grid-template-columns:1fr 1fr}.crank-area{padding:25px}.contact-box{padding:27px}.footer{gap:12px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Brand-led hero refresh: replace the mascot with an editorial, geometric Rasava composition. */
+.stage{height:500px;border:1px solid #d8d4c9;border-radius:30px;overflow:hidden;background-color:#eeece3;background-image:radial-gradient(circle at 18% 22%,#f3a991 0 6px,transparent 7px),radial-gradient(circle at 82% 76%,#a5c7d7 0 7px,transparent 8px),linear-gradient(90deg,#24251f0b 1px,transparent 1px),linear-gradient(#24251f0b 1px,transparent 1px);background-size:auto,auto,36px 36px,36px 36px;box-shadow:0 24px 60px #24251f12}
+.stage>*{display:none!important}
+.stage:before{content:"رساوا";position:absolute;left:50%;top:46%;width:min(300px,68%);height:320px;display:grid;place-items:center;transform:translate(-50%,-50%) rotate(-7deg);border:1px solid #d8d4c9;border-radius:38px;background:linear-gradient(145deg,#fffdf7,#e9e5da);color:#24251f;font-size:clamp(58px,8vw,82px);font-weight:900;letter-spacing:-5px;box-shadow:18px 20px 0 #f3a99155,0 28px 55px #24251f20}
+.stage:after{content:"محتوا  ·  بازاریابی  ·  فناوری";position:absolute;bottom:36px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#24251f;color:white;padding:13px 22px;border-radius:99px;font-size:11px;box-shadow:0 10px 25px #24251f25}
+@media(max-width:850px){.stage{height:430px;margin:0 8px}}
+@media(max-width:520px){.stage{height:350px;transform:none;margin:0}.stage:before{height:235px;width:68%;font-size:58px}.stage:after{bottom:22px;font-size:9px;padding:11px 15px}}
+@media(prefers-reduced-motion:reduce){.stage:before,.stage:after{transition:none!important}}
+
 </style>
 </head>
 <body>
