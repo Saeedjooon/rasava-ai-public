@@ -109,22 +109,67 @@ footer{padding:24px 0 90px;justify-content:center;text-align:center;flex-wrap:wr
 .mobile-dock a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#142c69;font-size:20px;font-weight:900;min-width:52px}.mobile-dock small{font-size:9px}
 }
 
+
+/* Reference-faithful Rasava home */
+body{background:#f7f9ff;color:#11234e}
+header{max-width:1400px;height:76px;padding:0 4%;background:#fff;border-bottom:1px solid #e6ebf8;box-shadow:0 4px 18px #10244b0d}
+.logo{font-size:24px;color:#11234e}.logo-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#9827ec,#087fe8);color:#fff;box-shadow:0 7px 18px #6e47e533}
+nav{gap:24px;color:#172c61}nav a{color:#172c61;font-weight:800}.nav-cta{background:linear-gradient(110deg,#9028f4,#0788f5);border-radius:12px;color:#fff}
+.hero.reference-hero{width:calc(100% - 28px);max-width:1400px;min-height:430px;margin:10px auto 22px;padding:0;border-radius:18px;overflow:hidden;position:relative;display:block;background:#082d72;box-shadow:0 12px 34px #092b6926}
+.reference-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071c55 0%,#071c5540 42%,transparent 68%);z-index:1;pointer-events:none}
+.reference-hero .hero-copy{position:absolute;z-index:2;left:4%;top:50%;transform:translateY(-50%);width:42%;text-align:center;color:white}
+.reference-hero .tag{color:#b8edff;justify-content:center}.reference-hero .tag i{color:#58eaff}
+.reference-hero h1{font-size:clamp(64px,7vw,94px);line-height:1;color:#fff;margin:5px 0 12px}
+.reference-hero p{font-size:17px;line-height:2;color:#f0f6ff;max-width:540px;margin:0 auto}.reference-hero p strong{font-size:25px;color:#61eaff}
+.reference-hero .actions{justify-content:center;margin-top:19px}.reference-hero .btn.dark{background:linear-gradient(110deg,#a222f0,#0789f2);border:0;color:#fff}.reference-hero .btn:not(.dark){border:1px solid #ffffff80;color:#fff}
+.reference-hero .tiny{color:#d5e8ff;margin-top:15px}
+.reference-stage{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:#082d72;overflow:hidden}
+.hero-art{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.section{padding:45px 0;border:0}.section-head{margin-bottom:20px}.kicker{color:#315be8}.section h2{color:#142b52}
+.reference-services{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.reference-services .tile{min-height:190px;padding:14px;border:0;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px #172b6818;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.reference-services .tile:nth-child(1){background:linear-gradient(145deg,#edc9ff,#d7b4ff)}.reference-services .tile:nth-child(2){background:linear-gradient(145deg,#b7f5a2,#82e678)}.reference-services .tile:nth-child(3){background:linear-gradient(145deg,#ffdc88,#ffb63e)}.reference-services .tile:nth-child(4){background:linear-gradient(145deg,#b8dcff,#70baff)}.reference-services .tile:nth-child(5){background:linear-gradient(145deg,#a5f5ed,#58ded7)}
+.reference-services .tile img{width:96px;height:82px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:6px}
+.reference-services .tile .num{position:absolute;top:10px;right:12px;color:#142b52;font-size:10px}.reference-services .tile h3{font-size:14px;color:#10295b;margin:3px 0}.reference-services .tile p{font-size:10px;color:#30416c;margin:3px 0}
+.trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:12px auto 26px;padding:17px 10px;background:#fff;border:1px solid #e3e9fb;border-radius:18px;box-shadow:0 7px 20px #10245b12}
+.trust-strip>div{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;border-left:1px solid #dce4f8}.trust-strip>div:last-child{border:0}.trust-strip b{font-size:27px;color:#1763e7}.trust-strip strong{font-size:12px}.trust-strip small{font-size:10px;color:#7180a5}
+.project-feature{background:linear-gradient(120deg,#142b52,#315be8);border-radius:22px}.project-item{border:1px solid #e1e9f7;border-radius:18px;background:#fff}
+.steps{gap:12px}.step{border-top:3px solid #315be8;background:#eef2ff;border-radius:14px;padding:18px}.step b{color:#315be8}
+.contact-box{background:linear-gradient(110deg,#142b52,#315be8);color:white;border-radius:24px}.contact-box p{color:#dce7fb}.contact-box .kicker{color:#70eaff}.contact-box .btn{background:#fff;color:#173b7b;border:0}
+footer{color:#dce7fb;border-top:1px solid #344b76}footer .logo{color:#fff}
+.mobile-dock{display:none}
+@media(max-width:850px){.reference-services{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){
+header{height:66px}.hero.reference-hero{width:calc(100% - 18px);height:410px;min-height:0;margin:9px auto 16px;border-radius:16px}
+.reference-hero:before{background:linear-gradient(180deg,#071c5510 0%,#071c5550 45%,#071c55 100%)}
+.reference-hero .hero-copy{top:auto;bottom:18px;left:4%;transform:none;width:92%}.reference-hero h1{font-size:48px}.reference-hero p{font-size:11px;line-height:1.9}.reference-hero p strong{font-size:15px}
+.reference-hero .tiny{font-size:9px;margin-top:8px}.reference-hero .actions{margin-top:10px;gap:8px}.reference-hero .btn{font-size:10px;padding:10px 13px}
+.hero-art{object-position:68% top;object-fit:cover;opacity:.92}
+.section{padding:34px 0}.section-head{display:block}.section h2{font-size:24px}.section-head p{font-size:10px}
+.reference-services{display:flex;overflow-x:auto;gap:11px;padding:2px 1px 14px;scroll-snap-type:x mandatory}.reference-services .tile{flex:0 0 68%;min-height:185px;scroll-snap-align:start}
+.trust-strip{grid-template-columns:repeat(2,1fr);gap:10px;padding:12px 4px;margin:0 auto 18px}.trust-strip>div{border:0;min-height:70px}.trust-strip>div:nth-child(odd){border-left:1px solid #dce4f8}.trust-strip b{font-size:23px}.trust-strip strong{font-size:10px}.trust-strip small{font-size:9px}
+.projects{display:flex;flex-direction:column}.project-feature{min-height:245px;padding:22px}.project-list{display:flex;overflow-x:auto;gap:10px}.project-item{flex:0 0 82%;padding:15px}
+.steps{display:flex;overflow-x:auto;gap:10px}.step{flex:0 0 68%;padding:14px}
+.crank-area{padding:22px}.contact-box{padding:22px;gap:14px}footer{padding:24px 0 88px;justify-content:center;text-align:center;flex-wrap:wrap}
+.mobile-dock{display:flex;position:fixed;z-index:80;bottom:0;left:0;right:0;justify-content:space-around;align-items:center;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid #dfe6fb;box-shadow:0 -6px 22px #0c205018}
+.mobile-dock a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#142c69;font-size:20px;font-weight:900;min-width:52px}.mobile-dock small{font-size:9px}
+}
+
 </style>
 </head>
 <body>
 <header class="wrap"><a class="logo" href="#"><span class="logo-mark">ر</span>رساوا</a><nav id="nav"><a href="#services">خدمات</a><a href="#portfolio">نمونه‌کارها</a><a href="#process">مسیر همکاری</a><a href="#play">تعامل با رساوا</a><a href="#contact">ارتباط</a></nav><a class="nav-cta" href="https://rasava-ai-public.onrender.com/login">ورود به رساوا ↗</a><button class="menu" id="menu" aria-label="منو">☰</button></header>
 <main>
-<section class="wrap hero">
-<div class="hero-copy"><div class="tag"><i>✳</i> استودیوی خلاقیت، فناوری و رشد</div><h1>ایده‌ها را<br><span class="marker">به حرکت</span> دربیار.</h1><p>رساوا نقطه اتصال خلاقیت و فناوری است. خدمات هوشمند، ابزارهای دیجیتال و مسیرهای تازه رشد کسب‌وکار را کشف کن.</p><div class="actions"><a class="btn dark" href="#services">کشف خدمات <span>↙</span></a><button class="btn" id="introBtn">رساوا را بشناس <span>✳</span></button></div><div class="tiny">برای کشف تجربه‌های صفحه، روی اجزا کلیک کن و با آن‌ها تعامل داشته باش.</div></div>
-<div class="stage" id="stage"><span class="orbit"></span><span class="float a">روی همراه رساوا کلیک کن</span><span class="float b">ماوس را حرکت بده ✦</span><div class="bubble" id="bubble">سلام! برای شروع یکی از خدمات را انتخاب کن.</div><div class="device" id="device" tabindex="0" role="button" aria-label="تعامل با همراه رساوا"><div class="device-halo" id="halo"></div><div class="antenna"></div><div class="hat accessory" id="hat"></div><div class="bot" id="bot"><i class="eye"></i><i class="eye"></i><div class="mouth" id="mouth"></div><div class="glasses accessory" id="glasses"></div></div><div class="bot-body"><div class="core"></div></div><div class="arm l"></div><div class="arm r"></div></div><div class="face-tools"><button class="dot sel" data-c="#d9f36c" aria-label="سبز"></button><button class="dot" data-c="#a5c7d7" aria-label="آبی"></button><button class="dot" data-c="#f3a991" aria-label="صورتی"></button><button class="dot" data-c="#b7a4d2" aria-label="بنفش"></button><button class="tool" id="glassesBtn">عینک</button><button class="tool" id="hatBtn">کلاه</button></div></div>
+<section class="wrap hero reference-hero">
+<div class="hero-copy"><div class="tag"><i>✳</i> راهکار هوشمند دنیای دیجیتال</div><h1>رساوا</h1><p><strong>راهکار هوشمند دنیای دیجیتال</strong><br>تولید محتوا، بازاریابی، خدمات دیجیتال، مشاوره فروش و ابزارهای هوشمند</p><div class="actions"><a class="btn dark" href="#services">مشاهده خدمات <span>‹</span></a><a class="btn" href="#portfolio">نمونه‌کارها</a></div><div class="tiny">از ایده تا اجرا، همراه رشد کسب‌وکار شما</div></div>
+<div class="stage reference-stage"><img class="hero-art" src="https://rasava.floot.app/_cdn/static/66906988-6820-438e-9db6-6d7c465adf41-rasava-hero-banner.png" alt="ربات هوشمند رساوا و ابزارهای دیجیتال"/></div>
 </section>
-<section class="wrap section reveal" id="services"><div class="section-head"><div><div class="kicker">خدمات رساوا</div><h2>هر ایده، یک مسیر<br>برای رشد.</h2></div><p>روی هر خدمت بزن تا جزئیات و مسیر شروع آن را ببینی. این بخش فقط معرفی نیست؛ نقطه شروع انتخاب و ثبت درخواست است.</p></div><div class="interactions">
-<article class="tile" data-service="content"><span class="num">۰۱</span><div class="ico">✳</div><h3>محتوا و خلاقیت</h3><p>تولید متن، تصویر، ویدئو و کمپین‌های تبلیغاتی با هویت برند.</p><button aria-label="جزئیات محتوا"></button></article>
-<article class="tile" data-service="sales"><span class="num">۰۲</span><div class="ico">↗</div><h3>بازاریابی و فروش</h3><p>جذب مشتری، طراحی مسیر فروش، معرفی محصول و آموزش فروش.</p><button aria-label="جزئیات فروش"></button></article>
-<article class="tile" data-service="digital"><span class="num">۰۳</span><div class="ico">⌘</div><h3>خدمات دیجیتال</h3><p>وب‌سایت، ابزارهای آنلاین، هویت دیجیتال و راهکارهای نرم‌افزاری.</p><button aria-label="جزئیات دیجیتال"></button></article>
-<article class="tile" data-service="automation"><span class="num">۰۴</span><div class="ico">⌁</div><h3>خودکارسازی هوشمند</h3><p>اتصال ابزارها، کاهش کارهای تکراری و ساخت گردش‌کار.</p><button aria-label="جزئیات خودکارسازی"></button></article>
-<article class="tile" data-service="consulting"><span class="num">۰۵</span><div class="ico">◉</div><h3>مشاوره و آموزش</h3><p>بررسی مسئله، تدوین راهکار و آموزش کاربردی تیم‌ها.</p><button aria-label="جزئیات مشاوره"></button></article>
-<article class="tile" data-service="ideas"><span class="num">۰۶</span><div class="ico">✧</div><h3>فرصت‌های تازه</h3><p>کشف ایده‌های درآمدزا و طراحی آزمایش‌های کوچک و قابل سنجش.</p><button aria-label="جزئیات فرصت‌ها"></button></article>
+<section class="wrap section reveal" id="services"><div class="section-head"><div><div class="kicker">خدمات رساوا</div><h2>هر ایده، یک مسیر<br>برای رشد.</h2></div><p>روی هر خدمت بزن تا جزئیات و مسیر شروع آن را ببینی. این بخش فقط معرفی نیست؛ نقطه شروع انتخاب و ثبت درخواست است.</p></div><div class="interactions reference-services">
+<article class="tile" data-service="content"><img src="https://rasava.floot.app/_cdn/static/9b022c02-c2a6-446b-8bfa-ccf4274b958c.png" alt=""><span class="num">۰۱</span><h3>تولید محتوای هوشمند</h3><p>متن، تصویر و ویدئو</p><button aria-label="جزئیات محتوا"></button></article>
+<article class="tile" data-service="sales"><img src="https://rasava.floot.app/_cdn/static/6db71728-1471-48a5-a9bc-0c548128e47c.png" alt=""><span class="num">۰۲</span><h3>بازاریابی و جذب مشتری</h3><p>رشد کسب‌وکار شما</p><button aria-label="جزئیات بازاریابی"></button></article>
+<article class="tile" data-service="digital"><img src="https://rasava.floot.app/_cdn/static/b61583ab-4e0e-404e-a026-2eb796ccce53.png" alt=""><span class="num">۰۳</span><h3>خدمات دیجیتال</h3><p>طراحی و توسعه</p><button aria-label="جزئیات دیجیتال"></button></article>
+<article class="tile" data-service="consulting"><img src="https://rasava.floot.app/_cdn/static/71facb25-e9cd-402e-9871-4205a3a48ea7.png" alt=""><span class="num">۰۴</span><h3>مشاوره و آموزش فروش</h3><p>افزایش فروش</p><button aria-label="جزئیات مشاوره"></button></article>
+<article class="tile" data-service="automation"><img src="https://rasava.floot.app/_cdn/static/b61583ab-4e0e-404e-a026-2eb796ccce53.png" alt=""><span class="num">۰۵</span><h3>اتوماسیون و ابزار هوشمند</h3><p>ساده‌تر، سریع‌تر</p><button aria-label="جزئیات اتوماسیون"></button></article>
 </div><div class="demo-panel" id="servicePanel"><h3 id="serviceTitle">عنوان خدمت</h3><p id="serviceDesc"></p><button class="btn dark" id="requestService">شروع درخواست ↗</button></div></section>
 <section class="wrap trust-strip" aria-label="مزیت‌های رساوا"><div><b>♧</b><strong>پشتیبانی حرفه‌ای</strong><small>همیشه در کنار شما</small></div><div><b>✓</b><strong>امنیت و اعتماد</strong><small>اطلاعات شما محفوظ است</small></div><div><b>ϟ</b><strong>تحویل سریع</strong><small>در کوتاه‌ترین زمان</small></div><div><b>✦</b><strong>کیفیت تضمینی</strong><small>با بهترین استانداردها</small></div></section>
 <section class="wrap section reveal" id="portfolio"><div class="section-head"><div><div class="kicker">نمونه‌کارها و تجربه‌ها</div><h2>از نزدیک ببین<br>چه می‌سازیم.</h2></div><p>هر کارت یک مسیر قابل بررسی است. انتخابش کن تا توضیح، هدف و قدم بعدی را ببینی.</p></div><div class="projects"><article class="project-feature"><div class="kicker">کارگاه تجربه‌های رساوا</div><h3>راهکارهایی که فقط دیده نمی‌شوند؛ کار می‌کنند.</h3><p>از طراحی تجربه دیجیتال تا ساخت ابزار و مسیر فروش، هر پروژه با یک مسئله واقعی شروع می‌شود.</p><button class="btn" id="openPortfolio">دیدن مسیر پروژه‌ها ↗</button><div class="rings"></div></article><div class="project-list"><article class="project-item" data-project="qr"><div class="ico">▦</div><div><h3>تجربه معرفی محصول با QR</h3><p>صفحه محصول تعاملی، دسته‌بندی و مسیر سفارش.</p></div></article><article class="project-item" data-project="ai"><div class="ico">✳</div><div><h3>ابزارهای محتوای هوشمند</h3><p>تولید محتوا و ابزارهای چندرسانه‌ای.</p></div></article></div></div><div class="demo-panel" id="projectPanel"><h3 id="projectTitle">جزئیات پروژه</h3><p id="projectDesc"></p><button class="btn" id="projectAction">درخواست پروژه مشابه ↗</button></div></section>
